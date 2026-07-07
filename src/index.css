@@ -1,0 +1,471 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inter:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "Fira Code", monospace;
+  --color-brand-primary: #8b5cf6;
+  --color-brand-secondary: #06b6d4;
+  --color-brand-dark-bg: #050510;
+  --color-brand-dark-card: #0f0f23;
+}
+
+/* ========================================
+   JOURNEY THEME — "Developer's Odyssey"
+   ======================================== */
+
+:root {
+  --j-bg: #050510;
+  --j-bg-alt: #0a0a1a;
+  --j-surface: rgba(15, 15, 35, 0.7);
+  --j-glass: rgba(12, 12, 40, 0.45);
+  --j-glass-strong: rgba(15, 15, 45, 0.7);
+  --j-glass-border: rgba(139, 92, 246, 0.1);
+  --j-glass-border-hover: rgba(139, 92, 246, 0.35);
+  --j-text: #e2e8f0;
+  --j-text-muted: #94a3b8;
+  --j-text-dim: #64748b;
+  --j-violet: #8b5cf6;
+  --j-violet-light: #a78bfa;
+  --j-cyan: #06b6d4;
+  --j-cyan-light: #22d3ee;
+  --j-amber: #f59e0b;
+  --j-rose: #f43f5e;
+  --j-emerald: #10b981;
+}
+
+/* ===== GLOBAL STYLES ===== */
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--j-violet) var(--j-bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--j-bg);
+  color: var(--j-text);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--j-bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--j-violet), var(--j-cyan));
+  border-radius: 10px;
+}
+
+/* ===== KEYFRAME ANIMATIONS ===== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-6px) rotate(0.5deg); }
+  66% { transform: translateY(-3px) rotate(-0.5deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(139, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(139, 92, 246, 0.6), 0 0 50px rgba(139, 92, 246, 0.2); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes rocket-flame {
+  0%, 100% { opacity: 0.7; transform: scaleY(1) scaleX(1); }
+  25% { opacity: 1; transform: scaleY(1.4) scaleX(0.8); }
+  50% { opacity: 0.9; transform: scaleY(1.2) scaleX(1.1); }
+  75% { opacity: 1; transform: scaleY(1.5) scaleX(0.9); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes typewriter-blink {
+  0%, 100% { border-color: var(--j-violet); }
+  50% { border-color: transparent; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
+}
+
+@keyframes particle-float {
+  0% { opacity: 0; transform: translateY(0) translateX(0) scale(0); }
+  20% { opacity: 1; transform: translateY(-10px) translateX(5px) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) translateX(-10px) scale(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scan {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(139,92,246,0.4)); }
+  50% { filter: drop-shadow(0 0 16px rgba(139,92,246,0.7)); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce-in {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-5px); }
+  75% { transform: translateY(5px); }
+}
+
+/* ===== UTILITY CLASSES ===== */
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+  }
+  .box-glow {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Glass card */
+.glass-card {
+  background: var(--j-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--j-glass-border);
+  border-radius: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--j-glass-border-hover);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.15), 0 8px 32px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.glass-card-strong {
+  background: var(--j-glass-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--j-glass-border);
+  border-radius: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--j-violet), var(--j-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, var(--j-amber), var(--j-rose));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient border */
+.animated-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--j-violet), var(--j-cyan), var(--j-violet));
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.animated-border:hover::before {
+  opacity: 1;
+}
+
+/* Journey section */
+.journey-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 8rem 2rem 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .journey-section {
+    padding: 5rem 1rem 3rem;
+    min-height: auto;
+  }
+}
+
+/* Chapter marker */
+.chapter-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Fira Code", monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--j-cyan);
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.chapter-marker::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--j-cyan));
+}
+
+/* Section title */
+.section-title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* Nebula decorative blobs */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nebula-violet {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25), transparent 70%);
+}
+
+.nebula-cyan {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent 70%);
+}
+
+.nebula-amber {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 70%);
+}
+
+/* Timeline connector between sections */
+.timeline-connector {
+  position: relative;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.timeline-connector .timeline-line {
+  width: 2px;
+  flex: 1;
+  background: linear-gradient(to bottom, rgba(139, 92, 246, 0.4), rgba(6, 182, 212, 0.4));
+  position: relative;
+}
+
+.timeline-connector .timeline-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: blur(4px);
+}
+
+.timeline-connector .waypoint-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--j-bg);
+  border: 2px solid var(--j-violet);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+  z-index: 1;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.timeline-connector .waypoint-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.waypoint-label {
+  font-family: "Fira Code", monospace;
+  font-size: 0.6rem;
+  color: var(--j-text-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: absolute;
+  left: calc(50% + 20px);
+  white-space: nowrap;
+}
+
+/* Progress bar styles */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  z-index: 9999;
+  background: linear-gradient(to right, var(--j-violet), var(--j-cyan), var(--j-amber));
+  transform-origin: left;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5), 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+/* Rocket character */
+.journey-rocket {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.6));
+  transition: filter 0.3s ease;
+}
+
+.rocket-body {
+  width: 32px;
+  height: 32px;
+  color: var(--j-violet-light);
+  animation: glow-breathe 2s ease infinite;
+}
+
+.rocket-exhaust {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 16px;
+  background: linear-gradient(to bottom, var(--j-amber), var(--j-rose), transparent);
+  border-radius: 0 0 50% 50%;
+  animation: rocket-flame 0.3s ease infinite;
+  opacity: 0.8;
+}
+
+.rocket-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--j-amber);
+  animation: particle-float 1s ease forwards;
+}
+
+/* Starfield canvas */
+.starfield-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: white;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--j-violet);
+  outline-offset: 2px;
+}
