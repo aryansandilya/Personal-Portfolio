@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Linkedin, Github, Send, CheckCircle, Loader2 } from 'lucide-react';
+import { Mail, Linkedin, Github, Send, CheckCircle, Loader2, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data';
 
 interface FormData {
@@ -15,10 +15,10 @@ export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const contactCards = [
-    { icon: Mail, label: personalInfo.email, subtitle: 'Drop me a line', href: `mailto:${personalInfo.email}`, color: 'var(--j-violet)' },
-    { icon: Linkedin, label: 'LinkedIn Profile', subtitle: 'Connect with me', href: personalInfo.linkedin, color: 'var(--j-cyan)' },
-    { icon: Github, label: personalInfo.github, subtitle: 'Check my repos', href: `https://github.com/${personalInfo.github}`, color: 'var(--j-amber)' },
+  const contactLinks = [
+    { icon: Mail, label: personalInfo.email, href: `mailto:${personalInfo.email}` },
+    { icon: Linkedin, label: 'LinkedIn', href: personalInfo.linkedin },
+    { icon: Github, label: `github.com/${personalInfo.github}`, href: `https://github.com/${personalInfo.github}` },
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -37,7 +37,7 @@ export default function Contact() {
     }
 
     setStatus('sending');
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1200));
     setStatus('success');
   };
 
@@ -47,101 +47,113 @@ export default function Contact() {
     setErrorMsg('');
   };
 
-  const inputStyle = {
+  const inputStyle: React.CSSProperties = {
     width: '100%',
-    padding: '0.75rem 1rem',
-    borderRadius: '0.75rem',
-    border: '1px solid rgba(139,92,246,0.12)',
-    background: 'rgba(5,5,16,0.6)',
-    color: 'var(--j-text)',
-    fontSize: '0.875rem',
-    fontFamily: '"Fira Code", monospace',
+    padding: '0.7rem 0.85rem',
+    borderRadius: 'var(--radius-sm)',
+    border: '1px solid var(--border)',
+    background: 'var(--bg)',
+    color: 'var(--text)',
+    fontSize: '0.85rem',
+    fontFamily: 'var(--font-mono)',
     outline: 'none',
-    transition: 'border-color 0.3s, box-shadow 0.3s',
+    transition: 'border-color 0.2s ease',
   };
 
   return (
-    <div className="journey-section relative">
-      <div className="nebula nebula-violet" style={{ width: '350px', height: '350px', top: '-80px', left: '-100px', opacity: 0.15 }} />
-      <div className="nebula nebula-cyan" style={{ width: '300px', height: '300px', bottom: '-80px', right: '-80px', opacity: 0.12 }} />
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div className="chapter-marker" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-          Chapter 06 — Transmission
+    <section id="contact" className="section">
+      <div className="container-edit">
+        <motion.div
+          className="eyebrow mb-4"
+          initial={{ opacity: 0, x: -12 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <span className="idx">06</span> — Contact
         </motion.div>
-        <motion.h2 className="section-title" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-          <span className="gradient-text">Get In Touch</span>
-        </motion.h2>
-        <motion.p className="text-sm mb-10" style={{ color: 'var(--j-text-muted)' }}
-          initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-          Ready to collaborate? Send a transmission.
-        </motion.p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left — Contact Cards */}
-          <div className="lg:col-span-5 space-y-4">
-            {contactCards.map((card, i) => (
-              <motion.a
-                key={card.label}
-                href={card.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-card p-5 flex items-center gap-4 no-underline block"
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ x: 6 }}
-              >
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: `${card.color}20` }}>
-                  <card.icon size={20} style={{ color: card.color }} />
-                </div>
-                <div>
-                  <div className="text-sm font-medium" style={{ color: 'var(--j-text)' }}>{card.label}</div>
-                  <div className="text-xs" style={{ color: 'var(--j-text-dim)' }}>{card.subtitle}</div>
-                </div>
-              </motion.a>
-            ))}
+        <motion.h2
+          className="display-heading text-4xl sm:text-5xl mb-12"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.05 }}
+        >
+          Let's build something useful.
+        </motion.h2>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Left — direct links */}
+          <div className="lg:col-span-5">
+            <p className="body-copy text-sm sm:text-base mb-8">
+              Open to software engineering internships and full-stack / backend roles.
+              The fastest way to reach me is email — I read everything that lands there.
+            </p>
+            <div>
+              {contactLinks.map((link, i) => (
+                <motion.a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-3.5 no-underline group"
+                  style={{ borderTop: '1px solid var(--border)' }}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                >
+                  <span className="flex items-center gap-3 text-sm font-mono" style={{ color: 'var(--text-muted)' }}>
+                    <link.icon size={15} style={{ color: 'var(--text-dim)' }} />
+                    {link.label}
+                  </span>
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                    style={{ color: 'var(--text-dim)' }}
+                  />
+                </motion.a>
+              ))}
+              <div style={{ borderTop: '1px solid var(--border)' }} />
+            </div>
+
+            <div className="flex items-center gap-2.5 mt-10">
+              <span className="status-dot" />
+              <span className="eyebrow" style={{ color: 'var(--text-dim)' }}>{personalInfo.availability.toUpperCase()}</span>
+            </div>
           </div>
 
-          {/* Right — Terminal Contact Form */}
-          <motion.div className="lg:col-span-7"
-            initial={{ opacity: 0, y: 30 }}
+          {/* Right — form */}
+          <motion.div
+            className="lg:col-span-7"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.3 }}>
-            <div className="glass-card overflow-hidden">
-              {/* Terminal header */}
-              <div className="flex items-center gap-2 px-5 py-3" style={{ background: 'rgba(10,10,25,0.6)', borderBottom: '1px solid rgba(139,92,246,0.08)' }}>
-                <div className="w-3 h-3 rounded-full bg-red-500/70" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
-                <div className="w-3 h-3 rounded-full bg-green-500/70" />
-                <span className="ml-2 text-[11px] font-mono" style={{ color: 'var(--j-text-dim)' }}>transmission_terminal</span>
+            transition={{ delay: 0.15 }}
+          >
+            <div className="terminal">
+              <div className="terminal-bar">
+                <span className="terminal-dot" />
+                <span className="terminal-dot" />
+                <span className="terminal-dot" />
+                <span className="ml-1 font-mono text-[10px]" style={{ color: 'var(--text-dim)' }}>new_message.sh</span>
               </div>
 
-              <div className="p-5 md:p-6">
+              <div className="p-5 sm:p-6">
                 <AnimatePresence mode="wait">
                   {status === 'success' ? (
                     <motion.div
                       key="success"
-                      className="text-center py-12"
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      className="text-center py-10"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ type: 'spring', stiffness: 200, damping: 20 }}
                     >
-                      <div className="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center"
-                        style={{ background: 'rgba(16,185,129,0.15)' }}>
-                        <CheckCircle size={32} style={{ color: 'var(--j-emerald)' }} />
-                      </div>
-                      <h3 className="text-xl font-display font-bold gradient-text mb-2">Transmission Received!</h3>
-                      <p className="text-sm mb-6" style={{ color: 'var(--j-text-muted)' }}>I'll get back to you as soon as possible.</p>
-                      <button onClick={resetForm}
-                        className="px-5 py-2 rounded-xl text-sm font-medium cursor-pointer border-none"
-                        style={{ background: 'linear-gradient(135deg, var(--j-violet), var(--j-cyan))', color: 'white' }}>
-                        Send Another
-                      </button>
+                      <CheckCircle size={30} style={{ color: 'var(--ok)' }} className="mx-auto mb-4" />
+                      <h3 className="font-display font-semibold text-lg mb-1" style={{ color: 'var(--text)' }}>Message sent.</h3>
+                      <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>I'll get back to you as soon as I can.</p>
+                      <button onClick={resetForm} className="btn btn-outline">Send another</button>
                     </motion.div>
                   ) : (
                     <motion.form
@@ -153,58 +165,49 @@ export default function Contact() {
                       className="space-y-4"
                     >
                       {[
-                        { key: 'name', label: '> sender_name:', type: 'text', placeholder: 'Your name' },
-                        { key: 'email', label: '> sender_email:', type: 'email', placeholder: 'your@email.com' },
-                        { key: 'subject', label: '> subject:', type: 'text', placeholder: 'What\'s this about?' },
+                        { key: 'name', label: 'name', placeholder: 'Your name' },
+                        { key: 'email', label: 'email', placeholder: 'your@email.com' },
+                        { key: 'subject', label: 'subject', placeholder: "What's this about?" },
                       ].map((field) => (
                         <div key={field.key}>
-                          <label className="block text-xs font-mono mb-1.5" style={{ color: 'var(--j-cyan)' }}>{field.label}</label>
+                          <label className="block text-xs font-mono mb-1.5" style={{ color: 'var(--text-dim)' }}>
+                            {'> '}{field.label}:
+                          </label>
                           <input
-                            type={field.type}
+                            type={field.key === 'email' ? 'email' : 'text'}
                             value={formData[field.key as keyof FormData]}
-                            onChange={(e) => setFormData(prev => ({ ...prev, [field.key]: e.target.value }))}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, [field.key]: e.target.value }))}
                             placeholder={field.placeholder}
                             style={inputStyle}
-                            onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.5)'; e.target.style.boxShadow = '0 0 12px rgba(139,92,246,0.15)'; }}
-                            onBlur={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.12)'; e.target.style.boxShadow = 'none'; }}
+                            onFocus={(e) => { e.target.style.borderColor = 'var(--accent)'; }}
+                            onBlur={(e) => { e.target.style.borderColor = 'var(--border)'; }}
                           />
                         </div>
                       ))}
                       <div>
-                        <label className="block text-xs font-mono mb-1.5" style={{ color: 'var(--j-cyan)' }}>{'> message:'}</label>
+                        <label className="block text-xs font-mono mb-1.5" style={{ color: 'var(--text-dim)' }}>{'> message:'}</label>
                         <textarea
                           value={formData.message}
-                          onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                          onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                           placeholder="Your message..."
                           rows={4}
-                          style={{ ...inputStyle, resize: 'vertical' as const }}
-                          onFocus={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.5)'; e.target.style.boxShadow = '0 0 12px rgba(139,92,246,0.15)'; }}
-                          onBlur={(e) => { e.target.style.borderColor = 'rgba(139,92,246,0.12)'; e.target.style.boxShadow = 'none'; }}
+                          style={{ ...inputStyle, resize: 'vertical' }}
+                          onFocus={(e) => { e.target.style.borderColor = 'var(--accent)'; }}
+                          onBlur={(e) => { e.target.style.borderColor = 'var(--border)'; }}
                         />
                       </div>
 
                       {status === 'error' && errorMsg && (
-                        <p className="text-xs" style={{ color: 'var(--j-rose)' }}>{errorMsg}</p>
+                        <p className="text-xs" style={{ color: '#c97b6c' }}>{errorMsg}</p>
                       )}
 
-                      <motion.button
-                        type="submit"
-                        disabled={status === 'sending'}
-                        className="w-full py-3 rounded-xl text-sm font-semibold cursor-pointer border-none flex items-center justify-center gap-2"
-                        style={{
-                          background: 'linear-gradient(135deg, var(--j-violet), var(--j-cyan))',
-                          color: 'white',
-                          opacity: status === 'sending' ? 0.7 : 1,
-                        }}
-                        whileHover={{ scale: 1.02, boxShadow: '0 0 20px rgba(139,92,246,0.3)' }}
-                        whileTap={{ scale: 0.98 }}
-                      >
+                      <button type="submit" disabled={status === 'sending'} className="btn btn-primary w-full justify-center">
                         {status === 'sending' ? (
-                          <><Loader2 size={16} style={{ animation: 'spin-slow 1s linear infinite' }} /> Transmitting...</>
+                          <><Loader2 size={15} className="animate-spin" /> Sending...</>
                         ) : (
-                          <><Send size={16} /> Send Transmission ▸</>
+                          <><Send size={15} /> Send message</>
                         )}
-                      </motion.button>
+                      </button>
                     </motion.form>
                   )}
                 </AnimatePresence>
@@ -213,6 +216,6 @@ export default function Contact() {
           </motion.div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

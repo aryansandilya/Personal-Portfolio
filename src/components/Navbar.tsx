@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Terminal, Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { personalInfo } from '../data';
 
 const NAV_ITEMS = [
-  { label: 'Home', href: 'hero' },
-  { label: 'About', href: 'about' },
-  { label: 'Projects', href: 'projects' },
-  { label: 'Stats', href: 'stats' },
+  { label: 'Work', href: 'projects' },
+  { label: 'Stack', href: 'stack' },
   { label: 'Experience', href: 'experience' },
+  { label: 'About', href: 'about' },
   { label: 'Contact', href: 'contact' },
 ];
 
@@ -18,10 +18,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 40);
 
-      // Scroll spy
-      const sections = NAV_ITEMS.map(item => item.href);
+      const sections = ['hero', ...NAV_ITEMS.map((item) => item.href)];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el) {
@@ -35,6 +34,7 @@ export default function Navbar() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -48,84 +48,58 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className="fixed top-0 left-0 right-0 z-[100] transition-all duration-500"
+      className="fixed top-0 left-0 right-0 z-[100]"
       style={{
-        background: scrolled ? 'rgba(5, 5, 16, 0.85)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(139, 92, 246, 0.08)' : '1px solid transparent',
+        background: scrolled ? 'rgba(11, 11, 10, 0.88)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(10px)' : 'none',
+        borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
+        transition: 'background-color 0.3s ease, border-color 0.3s ease',
+        isolation: 'isolate',
       }}
-      initial={{ y: -100 }}
+      initial={{ y: -80 }}
       animate={{ y: 0 }}
-      transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-18">
+      <div className="container-edit">
+        <div className={`flex items-center justify-between transition-[height] duration-300 ${scrolled ? 'h-14' : 'h-20'}`}>
           {/* Logo */}
-          <motion.button
-            className="flex items-center gap-2 group cursor-pointer bg-transparent border-none"
+          <button
+            className="flex items-center gap-2 bg-transparent border-none cursor-pointer group"
             onClick={() => scrollTo('hero')}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
           >
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: 'linear-gradient(135deg, var(--j-violet), var(--j-cyan))' }}>
-              <Terminal size={16} className="text-white" />
-            </div>
-            <span className="font-display font-bold text-lg text-white">Aryan</span>
-            <span className="text-xs font-mono px-2 py-0.5 rounded-full"
-              style={{ background: 'rgba(139, 92, 246, 0.15)', color: 'var(--j-violet-light)' }}>
-              {'<Dev/>'}
+            <span className="font-display font-bold text-sm tracking-tight" style={{ color: 'var(--text)' }}>
+              ARYAN SANDILYA
             </span>
-          </motion.button>
+          </button>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full"
-            style={{ background: 'rgba(12, 12, 40, 0.5)', border: '1px solid rgba(139, 92, 246, 0.08)' }}>
+          <div className="hidden lg:flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.href}
                 onClick={() => scrollTo(item.href)}
-                className="relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-300 cursor-pointer bg-transparent border-none"
-                style={{ color: activeSection === item.href ? 'white' : 'var(--j-text-muted)' }}
+                className={`nav-link ${activeSection === item.href ? 'active' : ''}`}
               >
-                {activeSection === item.href && (
-                  <motion.div
-                    layoutId="nav-bubble"
-                    className="absolute inset-0 rounded-full"
-                    style={{
-                      background: 'rgba(139, 92, 246, 0.2)',
-                      border: '1px solid rgba(139, 92, 246, 0.3)',
-                      boxShadow: '0 0 12px rgba(139, 92, 246, 0.2)',
-                    }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
+                {item.label}
               </button>
             ))}
           </div>
 
-          {/* Desktop CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
-            <motion.a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); scrollTo('contact'); }}
-              className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white no-underline"
-              style={{ background: 'linear-gradient(135deg, var(--j-violet), var(--j-cyan))' }}
-              whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(139, 92, 246, 0.4)' }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Sparkles size={14} />
-              Hire Me
-            </motion.a>
+          {/* Status + Mobile Toggle */}
+          <div className="flex items-center gap-5">
+            <div className="hidden md:flex items-center gap-2 eyebrow" style={{ color: 'var(--text-dim)' }}>
+              <span className="status-dot" />
+              <span>{personalInfo.availability.toUpperCase()}</span>
+            </div>
 
             <button
-              className="lg:hidden p-2 rounded-lg bg-transparent border-none cursor-pointer"
-              style={{ color: 'var(--j-text)' }}
+              className="lg:hidden p-1.5 rounded bg-transparent border-none cursor-pointer"
+              style={{ color: 'var(--text)' }}
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -138,38 +112,28 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
             className="lg:hidden overflow-hidden"
-            style={{ background: 'rgba(5, 5, 16, 0.95)', borderTop: '1px solid rgba(139, 92, 246, 0.1)' }}
+            style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)' }}
           >
-            <div className="px-4 py-4 space-y-1">
-              {NAV_ITEMS.map((item, i) => (
-                <motion.button
+            <div className="container-edit py-4 flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <button
                   key={item.href}
                   onClick={() => scrollTo(item.href)}
-                  className="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-transparent border-none cursor-pointer"
+                  className="block w-full text-left px-2 py-3 text-sm font-medium bg-transparent border-none cursor-pointer"
                   style={{
-                    color: activeSection === item.href ? 'white' : 'var(--j-text-muted)',
-                    background: activeSection === item.href ? 'rgba(139, 92, 246, 0.15)' : 'transparent',
+                    color: activeSection === item.href ? 'var(--text)' : 'var(--text-muted)',
+                    borderBottom: '1px solid var(--border)',
                   }}
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.05 }}
                 >
                   {item.label}
-                </motion.button>
+                </button>
               ))}
-              <motion.a
-                href="#contact"
-                onClick={(e) => { e.preventDefault(); scrollTo('contact'); }}
-                className="block w-full text-center px-4 py-3 rounded-xl text-sm font-semibold text-white no-underline mt-3"
-                style={{ background: 'linear-gradient(135deg, var(--j-violet), var(--j-cyan))' }}
-                initial={{ y: 10, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-              >
-                ✨ Hire Me
-              </motion.a>
+              <div className="flex items-center gap-2 eyebrow pt-4" style={{ color: 'var(--text-dim)' }}>
+                <span className="status-dot" />
+                <span>{personalInfo.availability.toUpperCase()}</span>
+              </div>
             </div>
           </motion.div>
         )}

@@ -1,91 +1,58 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
+import EngineeringSnapshot from './components/EngineeringSnapshot';
 import Projects from './components/Projects';
-import GithubStats from './components/GithubStats';
+import Stack from './components/Stack';
 import Experience from './components/Experience';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import StarfieldBackground from './components/StarfieldBackground';
-
+import TechnicalGrid from './components/TechnicalGrid';
 import ScrollProgress from './components/ScrollProgress';
-
-const JOURNEY_CHAPTERS = [
-  { id: 'hero', label: 'Launch' },
-  { id: 'about', label: 'The Developer' },
-  { id: 'projects', label: 'Creations' },
-  { id: 'stats', label: 'Mission Control' },
-  { id: 'experience', label: 'Voyage Log' },
-  { id: 'contact', label: 'Transmission' },
-];
-
-function TimelineConnector({ label }: { label?: string }) {
-  return (
-    <div className="timeline-connector">
-      <div className="timeline-line" />
-      <div className="waypoint-dot">
-        {label && <span className="waypoint-label">{label}</span>}
-      </div>
-      <div className="timeline-line" />
-    </div>
-  );
-}
 
 export default function App() {
   return (
-    <div className="relative" style={{ background: 'var(--j-bg)', color: 'var(--j-text)' }}>
-      {/* Fixed background layers */}
-      <StarfieldBackground />
-      <ScrollProgress />
+    <div className="relative" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+      <a href="#main" className="skip-link">Skip to content</a>
 
+      {/* Fixed background layers */}
+      <TechnicalGrid />
+      <ScrollProgress />
 
       {/* Navigation */}
       <Navbar />
 
-      {/* Journey Content */}
-      <main className="relative" style={{ zIndex: 1 }}>
-        {/* Chapter 1: Launch Pad */}
+      {/* Content */}
+      <main id="main" className="relative" style={{ zIndex: 1 }}>
         <section id="hero">
           <Hero />
         </section>
 
-        <TimelineConnector label={JOURNEY_CHAPTERS[1].label} />
+        <div className="container-edit section-divider"><div className="hline" /></div>
 
-        {/* Chapter 2: The Developer */}
-        <section id="about">
-          <About />
-        </section>
+        <EngineeringSnapshot />
 
-        <TimelineConnector label={JOURNEY_CHAPTERS[2].label} />
+        <div className="container-edit section-divider"><div className="hline" /></div>
 
-        {/* Chapter 3: The Creations */}
-        <section id="projects">
-          <Projects />
-        </section>
+        <Projects />
 
-        <TimelineConnector label={JOURNEY_CHAPTERS[3].label} />
+        <div className="container-edit section-divider"><div className="hline" /></div>
 
-        {/* Chapter 4: Mission Control */}
-        <section id="stats">
-          <GithubStats />
-        </section>
+        <Stack />
 
-        <TimelineConnector label={JOURNEY_CHAPTERS[4].label} />
+        <div className="container-edit section-divider"><div className="hline" /></div>
 
-        {/* Chapter 5: Voyage Log */}
-        <section id="experience">
-          <Experience />
-        </section>
+        <Experience />
 
-        <TimelineConnector label={JOURNEY_CHAPTERS[5].label} />
+        <div className="container-edit section-divider"><div className="hline" /></div>
 
-        {/* Chapter 6: Transmission */}
-        <section id="contact">
-          <Contact />
-        </section>
+        <About />
+
+        <div className="container-edit section-divider"><div className="hline" /></div>
+
+        <Contact />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

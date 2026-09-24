@@ -1,20 +1,23 @@
 export interface Skill {
   name: string;
-  category: 'frontend' | 'backend' | 'languages' | 'tools';
-  icon: string; // lucide icon name
-  level: number; // 0 to 100 for visual progress bars or stats
+  category: 'languages' | 'frontend' | 'backend' | 'data' | 'tools';
+  detail: string;
 }
 
 export interface Project {
   id: string;
+  number: string;
   title: string;
   description: string;
   longDescription?: string;
   tech: string[];
+  highlights: string[];
   liveUrl?: string;
   githubUrl?: string;
-  image: string; // Gradient description or visual asset representation
+  screenshot?: string;
+  visual: 'uhei' | 'emergencylink' | 'codereview' | 'eventhub';
   featured: boolean;
+  status: string;
 }
 
 export interface Experience {
@@ -22,14 +25,7 @@ export interface Experience {
   role: string;
   company: string;
   period: string;
+  branch: string;
   description: string[];
   tech: string[];
-}
-
-export interface GithubStats {
-  username: string;
-  reposCount: number;
-  starsCount: number;
-  contributionsThisYear: number;
-  topLanguages: { name: string; percentage: number; color: string }[];
 }

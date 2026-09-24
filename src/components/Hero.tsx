@@ -1,197 +1,220 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Github, Linkedin, Mail, ArrowDown, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, Github, ArrowDown } from 'lucide-react';
 import { personalInfo } from '../data';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.3 },
-  },
-};
+const TERMINAL_LINES: { prompt?: string; text: string; color?: string }[] = [
+  { prompt: '$', text: 'whoami' },
+  { text: 'aryan-sandilya', color: 'var(--text-muted)' },
+  { prompt: '$', text: 'stack --top' },
+  { text: 'Next.js · React · Node.js', color: 'var(--text-muted)' },
+  { text: 'Python · FastAPI · Java · PostgreSQL', color: 'var(--text-muted)' },
+  { prompt: '$', text: 'status' },
+  { text: 'building...', color: 'var(--accent-bright)' },
+];
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 15 } },
-};
+function TerminalPanel() {
+  const [lineIndex, setLineIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [done, setDone] = useState(false);
+  const reduceMotion = useRef(
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
-export default function Hero() {
-  const firstName = personalInfo.name.split(' ')[0];
-  const lastName = personalInfo.name.split(' ').slice(1).join(' ');
+  useEffect(() => {
+    if (reduceMotion.current) {
+      setLineIndex(TERMINAL_LINES.length);
+      setDone(true);
+      return;
+    }
+
+    if (lineIndex >= TERMINAL_LINES.length) {
+      setDone(true);
+      return;
+    }
+
+    const current = TERMINAL_LINES[lineIndex];
+    if (charIndex < current.text.length) {
+      const t = setTimeout(() => setCharIndex((c) => c + 1), 22);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => {
+      setLineIndex((l) => l + 1);
+      setCharIndex(0);
+    }, 220);
+    return () => clearTimeout(t);
+  }, [lineIndex, charIndex]);
 
   return (
-    <div className="journey-section min-h-screen grid-pattern relative flex items-center" style={{ paddingTop: '6rem' }}>
-      {/* Nebula decorations */}
-      <div className="nebula nebula-violet" style={{ width: '500px', height: '500px', top: '-150px', left: '-150px', opacity: 0.2 }} />
-      <div className="nebula nebula-cyan" style={{ width: '450px', height: '450px', bottom: '-100px', right: '-100px', opacity: 0.15 }} />
+    <div className="terminal w-full">
+      <div className="terminal-bar">
+        <span className="terminal-dot" />
+        <span className="terminal-dot" />
+        <span className="terminal-dot" />
+        <span className="ml-1 font-mono text-[10px]" style={{ color: 'var(--text-dim)' }}>
+          ~/aryan-sandilya
+        </span>
+      </div>
+      <div className="terminal-body">
+        {TERMINAL_LINES.slice(0, lineIndex).map((line, i) => (
+          <div key={i}>
+            {line.prompt && <span className="terminal-prompt">{line.prompt} </span>}
+            <span style={{ color: line.color || 'var(--text)' }}>{line.text}</span>
+          </div>
+        ))}
+        {!done && lineIndex < TERMINAL_LINES.length && (
+          <div>
+            {TERMINAL_LINES[lineIndex].prompt && (
+              <span className="terminal-prompt">{TERMINAL_LINES[lineIndex].prompt} </span>
+            )}
+            <span style={{ color: TERMINAL_LINES[lineIndex].color || 'var(--text)' }}>
+              {TERMINAL_LINES[lineIndex].text.slice(0, charIndex)}
+            </span>
+            <span className="caret" />
+          </div>
+        )}
+        {done && <span className="caret" />}
+      </div>
+    </div>
+  );
+}
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left column — Text */}
-          <motion.div
-            className="lg:col-span-7 space-y-6"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {/* Chapter marker */}
-            <motion.div className="chapter-marker" variants={itemVariants}>
-              Chapter 01 — The Launch Pad
+export default function Hero() {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [coord, setCoord] = useState<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const handleMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      setCoord({ x: Math.round(e.clientX - rect.left), y: Math.round(e.clientY - rect.top) });
+    };
+    const handleLeave = () => setCoord(null);
+    el.addEventListener('mousemove', handleMove);
+    el.addEventListener('mouseleave', handleLeave);
+    return () => {
+      el.removeEventListener('mousemove', handleMove);
+      el.removeEventListener('mouseleave', handleLeave);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={heroRef}
+      className="section min-h-screen relative flex items-center"
+      style={{ paddingTop: '6rem' }}
+    >
+      {coord && (
+        <span
+          className="coord-readout tabular hidden md:block"
+          style={{ position: 'absolute', left: coord.x + 16, top: coord.y + 8, zIndex: 5 }}
+        >
+          X: {coord.x} Y: {coord.y}
+        </span>
+      )}
+
+      <div className="container-edit w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left column */}
+          <div className="lg:col-span-7">
+            <motion.div
+              className="eyebrow mb-5"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              SOFTWARE DEVELOPER
             </motion.div>
 
-            {/* Available badge */}
-            <motion.div variants={itemVariants}>
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
-                style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.2)', color: '#6ee7b7' }}>
-                <span className="w-2 h-2 rounded-full bg-emerald-400" style={{ animation: 'pulse-glow 2s ease infinite' }} />
-                Available for Hire
-              </span>
-            </motion.div>
-
-            {/* Role */}
-            <motion.p variants={itemVariants} className="text-lg font-medium" style={{ color: 'var(--j-text-muted)' }}>
-              {personalInfo.role}
-            </motion.p>
-
-            {/* Name — BIG */}
-            <motion.h1 variants={itemVariants} className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-display font-bold leading-[0.95] tracking-tight">
-              <span className="block" style={{ background: 'linear-gradient(135deg, #ffffff, #e2e8f0)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                {firstName}
-              </span>
-              <span className="block gradient-text text-glow">
-                {lastName}
-              </span>
+            <motion.h1
+              className="display-heading text-6xl sm:text-7xl lg:text-[5.5rem]"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              {personalInfo.name.split(' ')[0]}
+              <br />
+              {personalInfo.name.split(' ').slice(1).join(' ')}
             </motion.h1>
 
-            {/* Tagline */}
-            <motion.p variants={itemVariants} className="text-base sm:text-lg max-w-lg leading-relaxed" style={{ color: 'var(--j-text-muted)' }}>
+            <motion.p
+              className="display-heading mt-5 text-xl sm:text-2xl lg:text-[1.75rem]"
+              style={{ color: 'var(--text-muted)', fontWeight: 600 }}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Building software that solves real problems.
+            </motion.p>
+
+            <motion.p
+              className="body-copy mt-5 text-base sm:text-lg"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
               {personalInfo.tagline}
             </motion.p>
 
-            {/* CTA Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4 pt-2">
-              <motion.a
+            <motion.div
+              className="flex flex-wrap gap-4 mt-9"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              <a
                 href="#projects"
                 onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white no-underline"
-                style={{ background: 'linear-gradient(135deg, var(--j-violet), var(--j-cyan))' }}
-                whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(139, 92, 246, 0.4)' }}
-                whileTap={{ scale: 0.95 }}
+                className="btn btn-primary"
               >
-                View My Work
-                <ArrowRight size={16} />
-              </motion.a>
-              <motion.a
+                View Projects
+                <ArrowRight size={15} />
+              </a>
+              <a
                 href={`https://github.com/${personalInfo.github}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold no-underline"
-                style={{ border: '1px solid rgba(139, 92, 246, 0.3)', color: 'var(--j-text)', background: 'transparent' }}
-                whileHover={{ scale: 1.05, borderColor: 'rgba(139, 92, 246, 0.6)', boxShadow: '0 0 15px rgba(139, 92, 246, 0.2)' }}
-                whileTap={{ scale: 0.95 }}
+                className="btn btn-outline"
               >
-                <Github size={16} />
-                GitHub Profile
-              </motion.a>
-            </motion.div>
-
-            {/* Social strip */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-5 pt-2" style={{ color: 'var(--j-text-dim)' }}>
-              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-mono no-underline transition-colors hover:text-violet-400"
-                style={{ color: 'inherit' }}>
-                <Linkedin size={13} /> LinkedIn
+                <Github size={15} />
+                GitHub
               </a>
-              <a href={`mailto:${personalInfo.email}`}
-                className="inline-flex items-center gap-1.5 text-xs font-mono no-underline transition-colors hover:text-violet-400"
-                style={{ color: 'inherit' }}>
-                <Mail size={13} /> {personalInfo.email}
-              </a>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono">
-                <MapPin size={13} /> {personalInfo.location}
-              </span>
             </motion.div>
-          </motion.div>
+          </div>
 
-          {/* Right column — Terminal Portrait */}
+          {/* Right column — photo + terminal */}
           <motion.div
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 80, damping: 18, delay: 0.5 }}
+            className="lg:col-span-5 flex flex-col items-center lg:items-end gap-5"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <div className="relative" style={{ animation: 'float-subtle 6s ease-in-out infinite' }}>
-              {/* Glow behind terminal */}
-              <div className="absolute inset-0 rounded-3xl" style={{
-                background: 'radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%)',
-                filter: 'blur(40px)',
-                transform: 'scale(1.3)',
-              }} />
-
-              {/* Terminal window */}
-              <div className="relative rounded-3xl overflow-hidden box-glow"
-                style={{ background: 'rgba(15, 15, 35, 0.8)', border: '1px solid rgba(139, 92, 246, 0.15)', width: '340px', maxWidth: '90vw' }}>
-                
-                {/* macOS title bar */}
-                <div className="flex items-center gap-2 px-4 py-3" style={{ background: 'rgba(10, 10, 25, 0.8)', borderBottom: '1px solid rgba(139, 92, 246, 0.08)' }}>
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="ml-2 text-[10px] font-mono" style={{ color: 'var(--j-text-dim)' }}>developer_profile.tsx</span>
-                </div>
-
-                {/* Code lines above image */}
-                <div className="px-4 py-2 font-mono text-[10px] leading-relaxed" style={{ color: 'var(--j-text-dim)' }}>
-                  <div><span style={{ color: 'var(--j-violet-light)' }}>import</span> {'{ Developer }'} <span style={{ color: 'var(--j-violet-light)' }}>from</span> <span style={{ color: 'var(--j-cyan)' }}>'@universe'</span>;</div>
-                  <div><span style={{ color: 'var(--j-violet-light)' }}>import</span> skills <span style={{ color: 'var(--j-violet-light)' }}>from</span> <span style={{ color: 'var(--j-cyan)' }}>'./arsenal'</span>;</div>
-                </div>
-
-                {/* Portrait */}
-                <div className="relative mx-4 rounded-xl overflow-hidden" style={{ aspectRatio: '1', background: 'var(--j-bg)' }}>
-                  <img
-                    src={personalInfo.avatarUrl}
-                    alt={personalInfo.name}
-                    className="w-full h-full object-cover"
-                    loading="eager"
-                  />
-                  {/* Scan line */}
-                  <div className="absolute left-0 right-0 h-[2px] pointer-events-none"
-                    style={{
-                      background: 'linear-gradient(to right, transparent, rgba(139,92,246,0.3), transparent)',
-                      animation: 'scan 3s linear infinite',
-                    }}
-                  />
-                </div>
-
-                {/* Status bar */}
-                <div className="flex items-center justify-between px-4 py-2 font-mono text-[10px]" style={{ color: 'var(--j-text-dim)' }}>
-                  <span className="flex items-center gap-1.5">
-                    <Sparkles size={10} className="text-violet-400" style={{ animation: 'spin-slow 4s linear infinite' }} />
-                    status: online
-                  </span>
-                  <span>v2.0.26</span>
-                </div>
-              </div>
+            <div className="photo-frame" style={{ width: '200px', maxWidth: '55vw' }}>
+              <img src={personalInfo.avatarUrl} alt={personalInfo.name} />
+            </div>
+            <div className="float-slow" style={{ width: '340px', maxWidth: '90vw' }}>
+              <TerminalPanel />
             </div>
           </motion.div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-        >
-          <span className="text-xs font-mono" style={{ color: 'var(--j-text-dim)' }}>Scroll to begin your journey</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <ArrowDown size={18} style={{ color: 'var(--j-violet-light)' }} />
-          </motion.div>
-        </motion.div>
       </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
+      >
+        <span className="eyebrow" style={{ letterSpacing: '0.15em' }}>Scroll</span>
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ArrowDown size={15} style={{ color: 'var(--text-dim)' }} />
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
