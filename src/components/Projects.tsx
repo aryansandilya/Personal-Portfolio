@@ -5,7 +5,7 @@ import { projects } from '../data';
 import { Project } from '../types';
 import { UheiVisual, CodeReviewVisual, EventHubVisual, EmergencyLinkVisual } from './ProjectVisuals';
 
-const VISUALS: Record<Project['visual'], () => ReactElement> = {
+const VISUALS: Record<NonNullable<Project['visual']>, () => ReactElement> = {
   uhei: UheiVisual,
   codereview: CodeReviewVisual,
   eventhub: EventHubVisual,
@@ -28,7 +28,7 @@ const imageReveal: Variants = {
 };
 
 function FeaturedProject({ project }: { project: Project }) {
-  const Visual = VISUALS[project.visual];
+  const Visual = project.visual && VISUALS[project.visual];
   return (
     <motion.div
       className="case-study"
@@ -41,7 +41,7 @@ function FeaturedProject({ project }: { project: Project }) {
         {project.screenshot ? (
           <img src={project.screenshot} alt={`${project.title} screenshot`} />
         ) : (
-          <Visual />
+          Visual && <Visual />
         )}
       </motion.div>
 
@@ -92,7 +92,7 @@ function FeaturedProject({ project }: { project: Project }) {
 }
 
 function MinorProject({ project, reverse }: { project: Project; reverse: boolean; key?: string }) {
-  const Visual = VISUALS[project.visual];
+  const Visual = project.visual && VISUALS[project.visual];
   return (
     <motion.div
       className="case-study"
@@ -147,7 +147,7 @@ function MinorProject({ project, reverse }: { project: Project; reverse: boolean
             {project.screenshot ? (
               <img src={project.screenshot} alt={`${project.title} screenshot`} />
             ) : (
-              <Visual />
+              Visual && <Visual />
             )}
           </motion.div>
         </div>
@@ -179,11 +179,11 @@ export default function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.05 }}
         >
-          Projects I've shipped.
+          Projects I've built.
         </motion.h2>
         <p className="body-copy mb-12 text-sm sm:text-base">
-          Four systems spanning ML-driven prediction, developer tooling, and full-stack applications.
-          Each one is a real, deployed codebase — the source is one click away.
+          Five systems spanning ML-driven prediction, developer tooling, and full-stack applications.
+          The source for each one is a click away.
         </p>
 
         <FeaturedProject project={featured} />
