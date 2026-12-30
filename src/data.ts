@@ -9,7 +9,7 @@ export const personalInfo = {
     "I'm a Computer Science student at SRM IST focused on building full-stack applications, backend systems and intelligent developer tools — from ML-driven prediction engines to automated code review pipelines. I work across the stack: React and Next.js on the frontend, Node.js and Python (Flask/FastAPI) on the backend, SQL and document databases underneath, and I'm currently pushing further into applied ML and GenAI.",
   location: "India / Remote",
   email: "aryan45sandilya@gmail.com",
-  github: "aryan45sandilya",
+  github: "aryansandilya",
   linkedin: "https://www.linkedin.com/in/aryan-sandilya-",
   avatarUrl: "/avatar.png",
   availability: "Open to SWE internships",
@@ -73,8 +73,29 @@ export const engineeringSnapshot = [
 
 export const projects: Project[] = [
   {
-    id: "uhei",
+    id: "queueforge",
     number: "01",
+    title: "QueueForge",
+    description:
+      "A self-hosted background job queue with a REST API, a worker pool and a live dashboard that shows every attempt, retry and failure.",
+    longDescription:
+      "QueueForge keeps PostgreSQL as the source of truth and uses Redis as the dispatch index. Workers claim jobs with leases, so work held by a crashed worker is recovered. Failed jobs retry with backoff and jitter, then move to a dead-letter view grouped by error. A scheduler handles delayed and recurring jobs, and the Next.js dashboard streams updates over SSE.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "Next.js", "TypeScript", "Docker"],
+    highlights: [
+      "Lease-based recovery of jobs held by crashed workers",
+      "Retries with backoff and jitter, timeouts, priorities and idempotency keys",
+      "Live dashboard over SSE: throughput, failure rate, latency and queue depth",
+      "168 backend and 27 frontend tests",
+      "Delayed and recurring jobs by cron or interval",
+    ],
+    githubUrl: "https://github.com/aryansandilya/QueueForge",
+    screenshot: "/shot-queueforge.png",
+    featured: true,
+    status: "Source available",
+  },
+  {
+    id: "uhei",
+    number: "02",
     title: "Urban Heat & Energy Intelligence Engine",
     description:
       "An ML-powered intelligence platform for predicting urban heat risk, forecasting energy demand and explaining model predictions using SHAP.",
@@ -89,14 +110,14 @@ export const projects: Project[] = [
       "Reproducible ML pipeline: network build → dataset → train → explain → hotspots",
       "FastAPI backend with a fully documented REST surface (/docs)",
     ],
-    githubUrl: "https://github.com/aryan45sandilya/Urban-Heat-Energy-Intelligence-Engine",
+    githubUrl: "https://github.com/aryansandilya/Urban-Heat-Energy-Intelligence-Engine",
     visual: "uhei",
     featured: true,
     status: "In development",
   },
   {
     id: "codereview-ai",
-    number: "02",
+    number: "03",
     title: "CodeReview.ai",
     description:
       "An AI-powered developer tool that analyzes GitHub pull requests, identifies potential issues and provides actionable code-review feedback.",
@@ -111,16 +132,15 @@ export const projects: Project[] = [
       "Short-lived GitHub App installation tokens instead of a static PAT",
       "Per-installation daily cap via Redis INCR with a fail-open design",
     ],
-    liveUrl: "https://codereview-ai.up.railway.app/",
-    githubUrl: "https://github.com/aryan45sandilya/CodeReview.ai",
+    githubUrl: "https://github.com/aryansandilya/CodeReview.ai",
     screenshot: "/shot-codereview.gif",
     visual: "codereview",
     featured: true,
-    status: "Deployed",
+    status: "Source available",
   },
   {
     id: "eventhub",
-    number: "03",
+    number: "04",
     title: "EventHub",
     description:
       "A comprehensive event management platform for organizers and attendees, with ticketing, venue management and QR check-in.",
@@ -135,14 +155,14 @@ export const projects: Project[] = [
       "Eager-loaded SQLAlchemy queries for dashboard performance",
       "Role-based access across attendee, organizer and administrator accounts",
     ],
-    githubUrl: "https://github.com/aryan45sandilya/EventHub",
+    githubUrl: "https://github.com/aryansandilya/EventHub",
     visual: "eventhub",
     featured: false,
     status: "Source available",
   },
   {
     id: "emergencylink",
-    number: "04",
+    number: "05",
     title: "EmergencyLink",
     description:
       "An emergency-response coordination platform connecting volunteers with response organizations to match skills, needs and active emergency requests.",
@@ -158,7 +178,7 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://emergencylink.onrender.com/",
     screenshot: "/shot-emergencylink.gif",
-    githubUrl: "https://github.com/aryan45sandilya/EmergencyLink",
+    githubUrl: "https://github.com/aryansandilya/EmergencyLink",
     visual: "emergencylink",
     featured: false,
     status: "Deployed",
@@ -168,9 +188,9 @@ export const projects: Project[] = [
 export const experiences: Experience[] = [
   {
     id: "cris-trainee",
-    role: "Practical Trainee",
+    role: "Software Engineering Intern",
     company: "CRIS — Centre for Railway Information Systems, Ministry of Railways",
-    period: "2025",
+    period: "Dec 2025 – Jan 2026",
     branch: "main",
     description: [
       "Worked on \"GIS Interfaces using REST APIs and JSON\" within a large-scale government information system.",
@@ -182,9 +202,9 @@ export const experiences: Experience[] = [
 ];
 
 export const commitLog = [
+  { date: "2026-10", branch: "main", type: "feat", label: "QueueForge", note: "FastAPI + PostgreSQL leases + Redis dispatch, live Next.js dashboard" },
   { date: "2026-09", branch: "main", type: "ml", label: "Urban Heat & Energy Intelligence Engine", note: "FastAPI + Next.js, SHAP explainability, 167-station model" },
   { date: "2026-09", branch: "main", type: "tool", label: "CodeReview.ai", note: "GitHub App, BullMQ review queue, Groq-backed diff analysis" },
-  { date: "2026-04", branch: "main", type: "feat", label: "EventHub", note: "Flask ticketing platform with QR check-in, deployed on Render" },
+  { date: "2026-04", branch: "main", type: "feat", label: "EventHub", note: "Flask ticketing platform with QR check-in" },
   { date: "2026-01", branch: "main", type: "feat", label: "EmergencyLink", note: "JWT-authenticated volunteer/organization coordination app" },
-  { date: "2025-08", branch: "main", type: "init", label: "Started shipping full-stack projects", note: "SRM IST — CSE, full-stack + systems focus" },
 ];

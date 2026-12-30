@@ -15,7 +15,7 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   screenshot?: string;
-  visual: 'uhei' | 'emergencylink' | 'codereview' | 'eventhub';
+  visual?: 'uhei' | 'emergencylink' | 'codereview' | 'eventhub';
   featured: boolean;
   status: string;
 }
